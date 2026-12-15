@@ -1,18 +1,9 @@
 import Image from "next/image";
 import {
   ArrowRight,
-  BatteryCharging,
-  Building2,
-  Check,
-  ClipboardCheck,
-  Grid2X2,
-  HardHat,
   Mail,
   MapPin,
   Phone,
-  PlugZap,
-  Sun,
-  Wrench,
   Plus,
   ChevronDown,
 } from "lucide-react";
@@ -21,13 +12,10 @@ import Navbar from "./components/Navbar";
 import SolarEstimator from "./components/SolarEstimator";
 import PhotoGallery from "./components/PhotoGallery";
 import { featuredAlbums, projectAlbums, fieldPhotos } from "./data/project-photos";
-import SpotlightCard from "./components/react-bits/SpotlightCard";
-import CountUp from "./components/react-bits/CountUp";
 import { EnquiryProvider, SystemEnquiryLink, EnquiryContactActions } from "./components/SystemEnquiry";
 
 const systems = [
   {
-    icon: Grid2X2,
     title: "Grid-tied solar",
     description: "Lower daytime electricity costs with a system designed to work alongside your utility connection.",
     image: "/projects/4k/ricemill-rooftop.webp",
@@ -35,7 +23,6 @@ const systems = [
     bestFor: "Homes, offices, farms, and facilities with reliable grid power",
   },
   {
-    icon: BatteryCharging,
     title: "Hybrid solar + battery",
     description: "Use solar through the day and store energy for evening loads or interruptions.",
     image: "/projects/4k/ultralab-storage.webp",
@@ -43,7 +30,6 @@ const systems = [
     bestFor: "Properties that need savings with dependable backup power",
   },
   {
-    icon: Sun,
     title: "Off-grid systems",
     description: "Independent solar generation and battery storage for sites beyond dependable utility service.",
     image: "/projects/4k/field-arrays.webp",
@@ -51,7 +37,6 @@ const systems = [
     bestFor: "Remote homes, schools, farms, and operational sites",
   },
   {
-    icon: PlugZap,
     title: "Electrical + civil works",
     description: "Coordinated cabling, mounting, site preparation, and related works for a complete installation.",
     image: "/projects/4k/field-engineering.webp",
@@ -62,25 +47,21 @@ const systems = [
 
 const credentials = [
   {
-    icon: Building2,
     title: "DTI registered",
     detail: "Business Name No. 5981531",
     validity: "Valid through 24 Mar 2029",
   },
   {
-    icon: ClipboardCheck,
     title: "Business permit",
     detail: "No. 2026-1102403000-3925",
     validity: "Valid through 31 Dec 2026",
   },
   {
-    icon: Wrench,
     title: "TESDA NC II",
     detail: "Electrical Installation and Maintenance",
     validity: "Valid through 2 Sep 2029",
   },
   {
-    icon: HardHat,
     title: "IOSH Managing Safely",
     detail: "TWI Middle East, Cert No. 9826",
     validity: "Issued 18 Feb 2011",
@@ -104,44 +85,20 @@ export default function HomePage() {
       <EnquiryProvider>
       <main id="main-content" tabIndex={-1}>
         <section className="hero" id="home" aria-labelledby="hero-title">
-          <Image
-            quality={90}
-            className="hero__image"
-            src="/projects/4k/ultralab-installation.webp"
-            alt="Technicians installing the Ultralab rooftop solar array"
-            fill
-            preload
-            sizes="100vw"
-          />
-          <div className="hero__shade" aria-hidden="true" />
           <div className="shell hero__inner">
             <div className="hero__content">
-              <h1 id="hero-title">Solar power for homes and businesses.</h1>
-              <p className="hero__lead">
-                Designed, installed, and commissioned by a local team backed by 28 years of power industry experience.
-              </p>
+              <h1 id="hero-title">Solar installations for homes and businesses.</h1>
+              <p className="hero__lead">Grid-tied, hybrid, and off-grid systems. Site assessment, installation, and commissioning by a team with 28 years in the power industry.</p>
               <div className="hero__actions">
-                <a className="button button--primary button--large" href="#contact">
-                  Request a site assessment <ArrowRight size={18} aria-hidden="true" />
-                </a>
-                <a className="button button--outline-light button--large" href="#projects">View installations</a>
+                <a className="button button--primary button--large" href="#contact">Request a site assessment</a>
+                <a className="hero__project-link" href="#projects">See our projects <ArrowRight size={17} aria-hidden="true" /></a>
               </div>
-              <ul className="hero__assurances" aria-label="Company assurances">
-                <li><Check size={16} aria-hidden="true" /> DTI registered</li>
-                <li><Check size={16} aria-hidden="true" /> TESDA NC II</li>
-                <li><Check size={16} aria-hidden="true" /> Residential to industrial</li>
-              </ul>
-              <p className="hero__location"><MapPin size={15} aria-hidden="true" /> Philippines</p>
+              <p className="hero__location">Philippines</p>
             </div>
-          </div>
-        </section>
-
-        <section className="proof-strip" aria-label="FRO Solar experience">
-          <div className="shell proof-strip__grid">
-            <div><strong><CountUp to={28} /></strong><span>years in the power industry</span></div>
-            <div><strong><CountUp to={175} suffix=" MW" /></strong><span>largest plant commissioned</span></div>
-            <div><strong><CountUp to={10} /></strong><span>documented solar projects</span></div>
-            <div><strong><CountUp to={7} /></strong><span>countries of field experience</span></div>
+            <figure className="hero__visual">
+              <div className="hero__image-frame"><Image quality={90} className="hero__image" src="/projects/4k/ultralab-installation.webp" alt="Technicians installing the Ultralab rooftop solar array" fill preload sizes="(max-width: 900px) 100vw, 55vw" /></div>
+              <figcaption><span>Ultralab — 32 kW hybrid installation</span><span>AI-enhanced photograph</span></figcaption>
+            </figure>
           </div>
         </section>
 
@@ -149,28 +106,27 @@ export default function HomePage() {
           <div className="shell">
             <div className="section-heading section-heading--split">
               <div>
-                <h2 id="systems-title">A system that fits the way you use power.</h2>
+                <h2 id="systems-title">Solar systems</h2>
               </div>
               <p>
-                Start with the outcome you need. We will help determine the right combination of solar, storage, and electrical work after a proper site assessment.
+                Choose a starting point. We assess your site and electricity use before recommending a system.
               </p>
             </div>
 
             <div className="systems-grid">
               {systems.map((system) => {
-                const Icon = system.icon;
                 return (
-                  <SpotlightCard className="system-card" key={system.title}>
+                  <article className="system-card" key={system.title}>
                     <div className="system-card__media">
-                      <Image quality={90} src={system.image} alt={system.alt} fill loading="eager" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+                      <Image quality={90} src={system.image} alt={system.alt} fill loading="eager" sizes="(max-width: 760px) 100vw, 50vw" />
                     </div>
                     <div className="system-card__body">
-                      <div className="system-card__title"><Icon size={21} aria-hidden="true" /><h3>{system.title}</h3></div>
+                      <div className="system-card__title"><h3>{system.title}</h3></div>
                       <p>{system.description}</p>
                       <div className="system-card__fit"><strong>Best for</strong><span>{system.bestFor}</span></div>
                       <SystemEnquiryLink system={system.title} />
                     </div>
-                  </SpotlightCard>
+                  </article>
                 );
               })}
             </div>
@@ -180,8 +136,8 @@ export default function HomePage() {
         <section className="section projects" id="projects" aria-labelledby="projects-title">
           <div className="shell">
             <div className="section-heading section-heading--dark">
-              <h2 id="projects-title">Proven across demanding real-world sites.</h2>
-              <p>See the rooftops, equipment, and installation work behind our projects. Open a gallery for a closer look.</p>
+              <h2 id="projects-title">Selected projects</h2>
+              <p>Rooftop arrays, storage, and electrical installations from our project records. Select a photograph to view the full gallery.</p>
             </div>
 
             <div className="project-feature-grid">
@@ -195,7 +151,7 @@ export default function HomePage() {
               ))}
             </div>
             <div className="project-archive">
-              <div className="project-archive__heading"><h3>More from our project albums</h3><p>Expand an installation to explore its photographs.</p></div>
+              <div className="project-archive__heading"><h3>Project archive</h3><p>Open a project to see its photographs.</p></div>
               {projectAlbums.map((project) => (
                 <details className="project-album" name="project-albums" key={project.name}>
                   <summary>
@@ -224,44 +180,41 @@ export default function HomePage() {
                 fill
                 sizes="(max-width: 860px) 100vw, 48vw"
               />
-              <div className="about__caption"><strong>On site. Hands on.</strong><span>The people behind the work</span></div>
             </div>
             <div className="about__content">
-              <h2 id="about-title">Power-plant discipline, brought home to the Philippines.</h2>
+              <h2 id="about-title">Experience in power generation</h2>
               <p className="about__lead">
                 FRO Solar brings 28 years of industry expertise to solar and power-generation projects in the Philippines.
               </p>
               <p>
                 That experience includes project management, installation, testing, commissioning, operation, and maintenance across Iraq, Kurdistan, Afghanistan, Lebanon, Saudi Arabia, Israel, and Jordan.
               </p>
-              <div className="about__points">
-                <div><Check aria-hidden="true" /><span>Hands-on commissioning experience up to 175 MW</span></div>
-                <div><Check aria-hidden="true" /><span>Gas, diesel, HFO, and solar technology background</span></div>
-                <div><Check aria-hidden="true" /><span>Residential, commercial, and industrial capability</span></div>
-              </div>
+              <ul className="experience-scope"><li>Gas, diesel, HFO, and solar technologies</li><li>Residential, commercial, and industrial projects</li></ul>
+              <dl className="experience-notes">
+                <div><dt>Industry experience</dt><dd>28 years</dd></div>
+                <div><dt>Largest plant commissioned</dt><dd>175 MW</dd></div>
+                <div><dt>Documented solar projects</dt><dd>10</dd></div>
+                <div><dt>International field locations</dt><dd>7</dd></div>
+              </dl>
             </div>
           </div>
         </section>
 
-        <section className="section fieldwork" id="fieldwork" aria-labelledby="fieldwork-title">
-          <div className="shell">
-            <div className="section-heading section-heading--split"><div><h2 id="fieldwork-title">Good systems start with careful fieldwork.</h2></div><p>A closer look at the people, mounting details, and on-site work in our project photo archive.</p></div>
-            <PhotoGallery photos={fieldPhotos} title="Solar fieldwork" />
-          </div>
+        <section className="fieldwork" id="fieldwork" aria-label="Fieldwork photographs">
+          <div className="shell"><details className="fieldwork-index"><summary>View fieldwork photographs <ChevronDown size={20} aria-hidden="true" /></summary><PhotoGallery photos={fieldPhotos} title="Solar fieldwork" /></details></div>
         </section>
 
         <section className="section process" id="process" aria-labelledby="process-title">
           <div className="shell">
             <div className="section-heading section-heading--split">
               <div>
-                <h2 id="process-title">A practical path to the right system.</h2>
+                <h2 id="process-title">From assessment to installation</h2>
               </div>
-              <p>Solar should start with your real loads and site conditions, not a package pulled from a price list.</p>
+              <p>Four stages, from the first conversation to testing and handover.</p>
             </div>
             <ol className="process-grid">
-              {process.map(([number, title, description], index) => (
+              {process.map(([number, title, description]) => (
                 <li key={number}>
-                  <div className="process-photo"><Image quality={90} src={fieldPhotos[[4, 1, 3, 5][index]].src} alt={fieldPhotos[[4, 1, 3, 5][index]].alt} fill sizes="(max-width: 760px) 100vw, 25vw" /></div>
                   <span>{number}</span>
                   <h3>{title}</h3>
                   <p>{description}</p>
@@ -283,16 +236,14 @@ export default function HomePage() {
           <div className="shell">
             <div className="section-heading section-heading--split">
               <div>
-                <h2 id="credentials-title">Qualified, registered, and accountable.</h2>
+                <h2 id="credentials-title">Registration & qualifications</h2>
               </div>
-              <p>Credentials are listed with their exact registration details and current validity dates.</p>
+              <p>Registration numbers and validity dates are available below.</p>
             </div>
             <div className="credential-grid">
               {credentials.map((credential) => {
-                const Icon = credential.icon;
                 return (
                   <article key={credential.title}>
-                    <Icon size={23} aria-hidden="true" />
                     <h3>{credential.title}</h3>
                     <span>{credential.validity}</span>
                     <details className="credential-details"><summary>View registration details <ChevronDown size={16} aria-hidden="true" /></summary><p>{credential.detail}</p></details>
@@ -306,8 +257,8 @@ export default function HomePage() {
         <section className="contact" id="contact" aria-labelledby="contact-title">
           <div className="shell contact__grid">
             <div className="contact__copy">
-              <h2 id="contact-title">Tell us what you want your solar system to do.</h2>
-              <p>Share your location, typical electric bill, and whether backup power matters to you. We will help identify the next practical step.</p>
+              <h2 id="contact-title">Let’s plan your installation.</h2>
+              <p>Tell us your property location, typical electricity bill, and whether you need backup power. We’ll take it from there.</p>
               <EnquiryContactActions />
             </div>
             <address className="contact__details">

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Montserrat } from "next/font/google";
 import "./globals.css";
-import "./components/react-bits/react-bits.css";
+import "./editorial.css";
 
 export const viewport: Viewport = {
   width: "device-width",

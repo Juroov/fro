@@ -68,16 +68,12 @@ businesses, "empowering your home"). Avoid over-technical jargon on
 homepage/marketing copy — save kW/kWh specifics for the Projects and
 technical sections where credibility matters most.
 
-## Current homepage refinements — 8 Nov 2026
+## Current website direction — 8 Nov 2026
 
-Impeccable polish preserves the teal/green identity, Montserrat, existing facts, and project photography. Headings use 700 weight, restrained negative tracking (−0.025 to −0.035em), and wider measures; desktop display caps are 80px for H1 and 48px for H2. Supporting service text is 15px, fitting details 14px, and credential details 14px. The darker detail green is #47751B for text contrast on light surfaces.
+The user's latest request for a less templated, quieter interface supersedes the decorative shape, oversized type, accent-button, and React Bits presentation guidance above. Preserve the logo and factual content; avoid reintroducing blobs, hexagons, glass, glow, animated counters, floating pill navigation, decorative badges, or repeated icon-card grids.
 
-Use direct headings without repeated eyebrow labels. Reserve numbers for meaningful sequences such as installation steps. Projects use image-led layouts with open captions rather than outer card borders. Preserve the native expandable albums, accessible photo viewer, 4K access, and AI-enhancement labels. The homepage opens directly without the splash overlay. Keep the skip link, keyboard-contained mobile menu, inert background, and focus restoration.
+Use predominantly white surfaces with dark teal headings, teal primary buttons, and small green accents in the logo and mobile action bar. Montserrat headings use 600 weight, with desktop H1 capped at 56px and H2 at 42px. Keep body copy around 16px and clear, direct section titles. Corners are restrained (2–4px); photographs and captions carry the visual interest.
 
-## React Bits interaction layer — 8 Nov 2026
+The hero pairs a concise service statement with an uncropped project photograph and source/enhancement caption. Desktop navigation uses plain links with a current-section underline. Services use open, two-column photo layouts and become one column on phones. Project galleries stay on white surfaces with dark captions. Experience figures are static facts in About; fieldwork photographs live in an expandable archive. Installation steps use text without another repeated photo row. Credentials are a plain two-column registration list with existing disclosures.
 
-Use the adapted PillNav for desktop section navigation, SpotlightCard for service panels, and CountUp for the existing experience figures. Keep FRO palette tokens, a stable accessible number label, reduced-motion/static fallbacks, no ambient motion or grain, and the existing mobile drawer behavior. Keep all contact and image-viewing paths explicit. No new runtime dependencies are required. Source adaptations and license are documented in app/components/react-bits.
-
-### Page-specific React Bits behavior
-
-Service panels lead with project photographs in four desktop, two tablet, and one phone column. Their Plan this system controls carry the choice into Contact and the email draft; visitors can clear or change it. Keep the enquiry visibly contextual without adding a modal or mandatory form. Navigation uses the page's 12px outer and 8px inner corner language. Preserve static/reduced-motion fallbacks and source-photo quality.
+Preserve contextual system selection in Contact and prefilled email drafts, the estimator, native expandable albums, accessible photo viewer, 4K links, AI-enhancement labels, Philippines location, skip link, and keyboard-contained mobile drawer with inert background and focus restoration. React Bits source adaptations remain archived in app/components/react-bits, but their visual effects and stylesheet are no longer imported by the active homepage. Current presentation overrides live in app/editorial.css.

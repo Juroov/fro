@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { Menu, Phone, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import PillNav from "./react-bits/PillNav";
+import SectionNav from "./SectionNav";
 
 const links = [
   { label: "Systems", href: "#systems" },
@@ -94,7 +94,7 @@ export default function Navbar() {
           </span>
         </a>
 
-        <div className="desktop-menu"><PillNav items={links} activeHref={activeHref} /></div>
+        <div className="desktop-menu"><SectionNav items={links} activeHref={activeHref} /></div>
 
         <div className="header-actions">
           <a className="header-phone" href="tel:+639063665473" aria-label="Call FRO Solar at 0906 366 5473">

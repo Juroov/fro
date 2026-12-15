@@ -11,4 +11,6 @@ The implementation is adapted source, rather than an unchanged vendor copy. Exis
 
 ## Page-specific adaptation
 
-The navigation uses FRO's 12px outer / 8px inner corners. Spotlight service panels use a 4-column photographic layout on desktop, 2 columns on tablet, and 1 column on phones. SystemEnquiry connects each card to the contact section through a small client context around server-rendered main content: selecting a system displays it in the enquiry and prefills the email draft. Clearing selection restores the generic email action and keyboard focus. No email is sent by the page, and no backend or extra package is needed.
+The visual adaptations above are retained as source references. Following the user's quieter design direction, the active homepage uses plain `SectionNav` links, open two-column service layouts, and static experience figures. It no longer imports these effects or their stylesheet.
+
+SystemEnquiry remains active: selecting a system displays it in Contact and prefills the email draft through a small client context around server-rendered main content. Clearing selection restores the generic email action and keyboard focus. No email is sent by the page, and no backend or extra package is needed.
