@@ -121,8 +121,22 @@ user reports a new job, then regenerate the Projects page.
 - Exact service area (Digos only? all of Davao del Sur? all Mindanao?)
 - Pricing/quote process — most solar sites need a "request a quote" flow
 - Warranty terms on installations
-- Whether the founder's name (Filemar Ocon) should be publicly featured as
-  "Founder/Chief Engineer" or kept off the public site
+- ~~Whether the founder's name (Filemar Ocon) should be publicly featured as "Founder/Chief Engineer" or kept off the public site~~ — Resolved 18 Dec 2026: Filemar Ocon is publicly featured as Chief Executive Officer per the supplied organization chart.
+
+## Organization Chart / Team Structure (18 Dec 2026)
+
+Team structure and reporting lines supplied by the user (`Team Structure & Reporting Lines` chart):
+
+- **Chief Executive Officer:** Filemar Ocon
+  - **Head of Operations:** Terrence Gocoyo
+    - **Technical Supervisor:** Owen Quiamco
+    - **Installation Team Lead:** Jayson Pimentel
+  - **Head of Finance:** Jose Vinarao
+    - **Account Manager:** Emelda Ocon
+  - **Marketing Manager:** Berverly Sayson *(exact spelling from supplied chart; confirm if "Beverly" was intended)*
+    - **Marketing Specialist:** Angel Lim
+  - **General Admin:** Jezzaline Remedio
+    - **HR Specialist:** Jennifer Librando
 
 ## User-supplied photo archive — 8 Nov 2026
 

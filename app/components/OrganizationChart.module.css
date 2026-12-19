@@ -1,0 +1,341 @@
+.orgChart {
+  margin-top: 64px;
+  padding-top: 56px;
+  border-top: 1px solid var(--line);
+}
+
+.header {
+  margin-bottom: 36px;
+}
+
+.header h3 {
+  margin: 0 0 8px;
+  color: var(--teal-950);
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.tree {
+  width: 100%;
+  max-width: 100%;
+}
+
+.rootWrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.desktopBus {
+  width: 100%;
+  height: 52px;
+  overflow: visible;
+}
+
+.desktopBusSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.connectorPath {
+  fill: none;
+  stroke: #b9cbc4;
+  stroke-width: 1.25;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.mobileBranchSpine,
+.mobileBranchElbow {
+  display: none;
+}
+
+.ceoCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: min(100%, 310px);
+  padding: 14px 24px 14px 16px;
+  color: var(--white);
+  background: var(--teal-900);
+  border: 1px solid var(--teal-950);
+  border-radius: 4px;
+}
+
+.ceoAvatar {
+  position: relative;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  background: var(--white);
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+}
+
+.ceoAvatar img,
+.headAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.personText {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ceoName {
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.ceoRole {
+  color: #d4e4e0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.branches {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.branch {
+  position: relative;
+  min-width: 0;
+  padding: 0 8px;
+}
+
+.headCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 74px;
+  padding: 12px 14px;
+  background: var(--white);
+  border: 1px solid #c5d4ce;
+  border-top: 2px solid var(--teal-800);
+  border-radius: 4px;
+  transition: border-color 180ms ease;
+}
+
+.headCard:hover {
+  border-color: var(--teal-800);
+}
+
+.headAvatar {
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+.headName {
+  color: var(--teal-950);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.headRole {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.reports {
+  margin: 0 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.report {
+  position: relative;
+  min-width: 0;
+  padding: 12px 0 0 20px;
+}
+
+.reportSpine,
+.reportElbow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.reportSpine {
+  height: 100%;
+}
+
+.reportElbow {
+  height: calc(50% + 6px);
+}
+
+.memberCard {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+  padding: 11px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  transition: border-color 180ms ease;
+}
+
+.memberCard:hover {
+  border-color: #b9cbc4;
+}
+
+.memberName {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.memberRole {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+@media (max-width: 1020px) {
+  .desktopBus {
+    display: none;
+  }
+
+  .rootWrap {
+    justify-content: flex-start;
+    padding-bottom: 24px;
+  }
+
+  .ceoCard {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .branches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+
+  .branch {
+    padding: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .orgChart {
+    margin-top: 44px;
+    padding-top: 40px;
+  }
+
+  .header {
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .rootWrap {
+    padding-bottom: 0;
+  }
+
+  .ceoCard {
+    min-width: 0;
+    max-width: none;
+    padding: 12px 14px;
+  }
+
+  .ceoAvatar {
+    width: 46px;
+    height: 46px;
+  }
+
+  .branches {
+    display: block;
+    margin: 0 0 0 18px;
+  }
+
+  .branch {
+    padding: 14px 0 0 16px;
+  }
+
+  .mobileBranchSpine,
+  .mobileBranchElbow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 16px;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .mobileBranchSpine {
+    height: 100%;
+  }
+
+  .mobileBranchElbow {
+    height: 42px;
+  }
+
+  .headCard {
+    min-height: 56px;
+    padding: 7px 12px;
+  }
+
+  .headAvatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .reports {
+    margin-left: 16px;
+  }
+
+  .report {
+    padding: 10px 0 0 16px;
+  }
+
+  .reportSpine,
+  .reportElbow {
+    width: 16px;
+  }
+
+  .reportElbow {
+    height: calc(50% + 5px);
+  }
+}

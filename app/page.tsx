@@ -9,8 +9,17 @@ import {
 } from "lucide-react";
 import FloatingCTA from "./components/FloatingCTA";
 import Navbar from "./components/Navbar";
+import ScrollProgress from "./components/ScrollProgress";
+import {
+  Reveal,
+  StaggerGroup,
+  StaggerItem,
+  ParallaxFrame,
+} from "./components/ScrollChoreography";
+import ProcessTimeline from "./components/ProcessTimeline";
 import SolarEstimator from "./components/SolarEstimator";
 import PhotoGallery from "./components/PhotoGallery";
+import OrganizationChart from "./components/OrganizationChart";
 import { featuredAlbums, projectAlbums, fieldPhotos } from "./data/project-photos";
 import { EnquiryProvider, SystemEnquiryLink, EnquiryContactActions } from "./components/SystemEnquiry";
 
@@ -58,7 +67,7 @@ const credentials = [
   },
   {
     title: "TESDA NC II",
-    detail: "Electrical Installation and Maintenance",
+    detail: "Electrical Installation and Maintenance — Certificate No. 24112402018725",
     validity: "Valid through 2 Sep 2029",
   },
   {
@@ -68,18 +77,12 @@ const credentials = [
   },
 ];
 
-const process = [
-  ["01", "Site conversation", "We start with your goals, current power use, and the type of property you want to power."],
-  ["02", "Technical assessment", "The team reviews the site, available roof or ground area, electrical setup, and load requirements."],
-  ["03", "System proposal", "You receive a recommended system direction based on the assessment and your priorities."],
-  ["04", "Installation + testing", "FRO Solar installs, tests, and commissions the system before practical handover."],
-];
-
 export default function HomePage() {
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar />
+      <ScrollProgress placement="header-bottom" />
       <FloatingCTA />
 
       <EnquiryProvider>
@@ -96,7 +99,9 @@ export default function HomePage() {
               <p className="hero__location">Philippines</p>
             </div>
             <figure className="hero__visual">
-              <div className="hero__image-frame"><Image quality={90} className="hero__image" src="/projects/4k/ultralab-installation.webp" alt="Technicians installing the Ultralab rooftop solar array" fill preload sizes="(max-width: 900px) 100vw, 55vw" /></div>
+              <ParallaxFrame className="hero__image-frame" offset={4} scaleRange={[1.02, 1.005]}>
+                <Image quality={90} className="hero__image" src="/projects/4k/ultralab-installation.webp" alt="Technicians installing the Ultralab rooftop solar array" fill preload sizes="(max-width: 900px) 100vw, 55vw" />
+              </ParallaxFrame>
               <figcaption><span>Ultralab — 32 kW hybrid installation</span><span>AI-enhanced photograph</span></figcaption>
             </figure>
           </div>
@@ -104,21 +109,21 @@ export default function HomePage() {
 
         <section className="section systems" id="systems" aria-labelledby="systems-title">
           <div className="shell">
-            <div className="section-heading section-heading--split">
+            <Reveal className="section-heading section-heading--split">
               <div>
                 <h2 id="systems-title">Solar systems</h2>
               </div>
               <p>
                 Choose a starting point. We assess your site and electricity use before recommending a system.
               </p>
-            </div>
+            </Reveal>
 
-            <div className="systems-grid">
+            <StaggerGroup className="systems-grid">
               {systems.map((system) => {
                 return (
-                  <article className="system-card" key={system.title}>
+                  <StaggerItem as="article" className="system-card" key={system.title}>
                     <div className="system-card__media">
-                      <Image quality={90} src={system.image} alt={system.alt} fill loading="eager" sizes="(max-width: 760px) 100vw, 50vw" />
+                      <Image quality={90} src={system.image} alt={system.alt} fill loading="eager" sizes="(max-width: 760px) 100vw, (max-width: 1280px) 48vw, 608px" />
                     </div>
                     <div className="system-card__body">
                       <div className="system-card__title"><h3>{system.title}</h3></div>
@@ -126,31 +131,31 @@ export default function HomePage() {
                       <div className="system-card__fit"><strong>Best for</strong><span>{system.bestFor}</span></div>
                       <SystemEnquiryLink system={system.title} />
                     </div>
-                  </article>
+                  </StaggerItem>
                 );
               })}
-            </div>
+            </StaggerGroup>
           </div>
         </section>
 
         <section className="section projects" id="projects" aria-labelledby="projects-title">
           <div className="shell">
-            <div className="section-heading section-heading--dark">
+            <Reveal className="section-heading section-heading--dark">
               <h2 id="projects-title">Selected projects</h2>
               <p>Rooftop arrays, storage, and electrical installations from our project records. Select a photograph to view the full gallery.</p>
-            </div>
+            </Reveal>
 
-            <div className="project-feature-grid">
+            <StaggerGroup className="project-feature-grid">
               {featuredAlbums.map((project) => (
-                <article className="project-feature" key={project.name}>
+                <StaggerItem as="article" className="project-feature" key={project.name}>
                   <PhotoGallery photos={project.photos} title={project.name} cover />
                   <div className="project-feature__body">
                     <div><span className="project-spec">{project.capacity} / {project.type}</span><h3>{project.name}</h3><p>{project.description}</p></div>
                   </div>
-                </article>
+                </StaggerItem>
               ))}
-            </div>
-            <div className="project-archive">
+            </StaggerGroup>
+            <Reveal className="project-archive">
               <div className="project-archive__heading"><h3>Project archive</h3><p>Open a project to see its photographs.</p></div>
               {projectAlbums.map((project) => (
                 <details className="project-album" name="project-albums" key={project.name}>
@@ -166,22 +171,22 @@ export default function HomePage() {
                 <summary><span className="project-album__name"><strong>Further documented installations</strong><span>Project records</span></span><span className="disclosure-plus"><Plus size={20} aria-hidden="true" /></span></summary>
                 <div className="project-album__content project-records"><p>Lt. Col. Solamo Residence <strong>24 kW / 50 kWh · Hybrid + battery</strong></p><p>Kapalong Banana Plantation <strong>30 kW · Grid-tied</strong></p><p>Encar Resort <strong>18 kW / 36 kWh · Hybrid + battery</strong></p><p>Leon Evelyn Residence <strong>12 kW · Hybrid</strong></p></div>
               </details>
-            </div>
+            </Reveal>
           </div>
         </section>
 
         <section className="section about" id="about" aria-labelledby="about-title">
           <div className="shell about__grid">
-            <div className="about__media">
+            <ParallaxFrame className="about__media">
               <Image
                 quality={90}
                 src="/projects/4k/field-team.webp"
                 alt="Solar fieldwork team wearing protective equipment on site"
                 fill
-                sizes="(max-width: 860px) 100vw, 48vw"
+                sizes="(max-width: 900px) 100vw, (max-width: 1280px) 48vw, 580px"
               />
-            </div>
-            <div className="about__content">
+            </ParallaxFrame>
+            <Reveal className="about__content">
               <h2 id="about-title">Experience in power generation</h2>
               <p className="about__lead">
                 FRO Solar brings 28 years of industry expertise to solar and power-generation projects in the Philippines.
@@ -196,7 +201,10 @@ export default function HomePage() {
                 <div><dt>Documented solar projects</dt><dd>10</dd></div>
                 <div><dt>International field locations</dt><dd>7</dd></div>
               </dl>
-            </div>
+            </Reveal>
+          </div>
+          <div className="shell">
+            <OrganizationChart />
           </div>
         </section>
 
@@ -206,25 +214,17 @@ export default function HomePage() {
 
         <section className="section process" id="process" aria-labelledby="process-title">
           <div className="shell">
-            <div className="section-heading section-heading--split">
+            <Reveal className="section-heading section-heading--split">
               <div>
                 <h2 id="process-title">From assessment to installation</h2>
               </div>
               <p>Four stages, from the first conversation to testing and handover.</p>
-            </div>
-            <ol className="process-grid">
-              {process.map(([number, title, description]) => (
-                <li key={number}>
-                  <span>{number}</span>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                </li>
-              ))}
-            </ol>
-            <div className="process-cta">
+            </Reveal>
+            <ProcessTimeline />
+            <Reveal className="process-cta" delay={0.12}>
               <p><strong>Not sure where to begin?</strong> The estimator gives you a useful starting point before a site assessment.</p>
               <a className="text-link" href="#estimator">Estimate your system <ArrowRight size={17} aria-hidden="true" /></a>
-            </div>
+            </Reveal>
           </div>
         </section>
 
@@ -234,28 +234,28 @@ export default function HomePage() {
 
         <section className="section credentials" id="credentials" aria-labelledby="credentials-title">
           <div className="shell">
-            <div className="section-heading section-heading--split">
+            <Reveal className="section-heading section-heading--split">
               <div>
                 <h2 id="credentials-title">Registration & qualifications</h2>
               </div>
               <p>Registration numbers and validity dates are available below.</p>
-            </div>
-            <div className="credential-grid">
+            </Reveal>
+            <StaggerGroup className="credential-grid">
               {credentials.map((credential) => {
                 return (
-                  <article key={credential.title}>
+                  <StaggerItem as="article" key={credential.title}>
                     <h3>{credential.title}</h3>
                     <span>{credential.validity}</span>
                     <details className="credential-details"><summary>View registration details <ChevronDown size={16} aria-hidden="true" /></summary><p>{credential.detail}</p></details>
-                  </article>
+                  </StaggerItem>
                 );
               })}
-            </div>
+            </StaggerGroup>
           </div>
         </section>
 
         <section className="contact" id="contact" aria-labelledby="contact-title">
-          <div className="shell contact__grid">
+          <Reveal className="shell contact__grid" amount={0.1}>
             <div className="contact__copy">
               <h2 id="contact-title">Let’s plan your installation.</h2>
               <p>Tell us your property location, typical electricity bill, and whether you need backup power. We’ll take it from there.</p>
@@ -266,7 +266,7 @@ export default function HomePage() {
               <div><Mail size={19} aria-hidden="true" /><span><strong>Email</strong><a href="mailto:frosolar.energysolutions@gmail.com">frosolar.energysolutions@gmail.com</a></span></div>
               <div><MapPin size={19} aria-hidden="true" /><span><strong>Location</strong>Philippines</span></div>
             </address>
-          </div>
+          </Reveal>
         </section>
       </main>
       </EnquiryProvider>
@@ -274,7 +274,7 @@ export default function HomePage() {
       <footer className="footer">
         <div className="shell footer__inner">
           <a className="brand brand--footer" href="#home" aria-label="Back to top">
-            <span className="brand__mark"><Image quality={90} src="/fro-logo-transparent.png" alt="" width={48} height={48} sizes="48px" /></span>
+            <span className="brand__mark"><Image quality={90} src="/fro-logo-transparent.png" alt="" width={48} height={48} /></span>
             <span className="brand__copy"><strong>FRO Solar</strong><span>Power Installation Services</span></span>
           </a>
           <p>Empowering your home with Sun&apos;s brilliance.</p>

@@ -32,16 +32,55 @@ export function ApplianceGlyph({ kind }: { kind: Glyph }) {
 }
 
 export function SolarRoof() {
-  return <svg viewBox="0 0 220 150" width="220" height="150" fill="none" aria-hidden="true" focusable="false">
-    <g stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round">
-      <path d="m24 85 65-40 106 24-65 42Z" fill="currentColor" fillOpacity=".035" />
-      <path d="m24 85 3 7 103 25 65-41v-7M43 96v25l86 22 49-31V86M129 117v26" />
-      <path d="m60 77 37-23 70 16-37 24Z" fill="var(--green-500)" fillOpacity=".22" />
-      <path d="m60 77 37-23 70 16-37 24ZM72 69l70 17M84 62l70 16M83 82l37-23m-14 28 37-23" />
-      <path d="m57 105 17 4v21m-17-25v21m91-15 15-9v14l-15 9Z" />
-      <circle cx="172" cy="26" r="12" stroke="var(--green-600)" />
-      <path d="M172 5V1m0 50v-4m21-21h5m-51 0h5m35-15 4-4m-38 38 4-4m30 0 4 4m-38-38 4 4" stroke="var(--green-600)" />
-      <path d="M15 111h13m-7 7h13m148 18h20" opacity=".35" />
-    </g>
-  </svg>;
+  return (
+    <svg viewBox="0 0 220 150" width="220" height="150" fill="none" aria-hidden="true" focusable="false">
+      <style>{`
+        @keyframes froRoofSunPulse {
+          0%, 100% { opacity: 0.78; transform: scale(1); }
+          50% { opacity: 1; transform: scale(1.03); }
+        }
+        @keyframes froRoofRayShimmer {
+          0%, 100% { opacity: 0.45; stroke-dashoffset: 0; }
+          50% { opacity: 1; stroke-dashoffset: 1.5; }
+        }
+        @keyframes froRoofPanelCharge {
+          0%, 100% { fill-opacity: 0.16; }
+          50% { fill-opacity: 0.3; }
+        }
+        .fro-roof-sun-core {
+          transform-box: fill-box;
+          transform-origin: center;
+          animation: froRoofSunPulse 5.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+        .fro-roof-ray {
+          stroke-dasharray: 6;
+          animation: froRoofRayShimmer 4.4s ease-in-out infinite;
+        }
+        .fro-roof-ray--alt {
+          animation-delay: 2.2s;
+        }
+        .fro-roof-panel {
+          animation: froRoofPanelCharge 4.8s ease-in-out infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .fro-roof-sun-core,
+          .fro-roof-ray,
+          .fro-roof-panel {
+            animation: none !important;
+          }
+        }
+      `}</style>
+      <g stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round">
+        <path d="m24 85 65-40 106 24-65 42Z" fill="currentColor" fillOpacity=".035" />
+        <path d="m24 85 3 7 103 25 65-41v-7M43 96v25l86 22 49-31V86M129 117v26" />
+        <path className="fro-roof-panel" d="m60 77 37-23 70 16-37 24Z" fill="var(--green-500)" fillOpacity=".22" />
+        <path d="m60 77 37-23 70 16-37 24ZM72 69l70 17M84 62l70 16M83 82l37-23m-14 28 37-23" />
+        <path d="m57 105 17 4v21m-17-25v21m91-15 15-9v14l-15 9Z" />
+        <circle className="fro-roof-sun-core" cx="172" cy="26" r="12" stroke="var(--green-600)" />
+        <path className="fro-roof-ray" d="M172 5V1m0 50v-4m21-21h5m-51 0h5" stroke="var(--green-600)" />
+        <path className="fro-roof-ray fro-roof-ray--alt" d="m187 11 4-4m-38 38 4-4m30 0 4 4m-38-38 4 4" stroke="var(--green-600)" />
+        <path d="M15 111h13m-7 7h13m148 18h20" opacity=".35" />
+      </g>
+    </svg>
+  );
 }

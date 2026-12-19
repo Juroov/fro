@@ -1,17 +1,24 @@
 "use client";
-import { useScroll, useSpring, motion, useReducedMotion } from "motion/react";
 
-export default function ScrollProgress() {
+import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+
+export interface ScrollProgressProps {
+  /** Position the 2px hairline at the top viewport edge or along the header's bottom rule. */
+  placement?: "top" | "header-bottom";
+}
+
+/** Editorial 2px scroll progress indicator using GPU-composited scaleX with zero layout shift. */
+export default function ScrollProgress({ placement = "top" }: ScrollProgressProps) {
   const { scrollYProgress } = useScroll();
-  const shouldReduce = useReducedMotion();
+  const shouldReduceMotion = useReducedMotion();
 
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 200,
-    damping: 30,
+    stiffness: 220,
+    damping: 32,
     restDelta: 0.001,
   });
 
-  if (shouldReduce) {
+  if (shouldReduceMotion) {
     return null;
   }
 
@@ -19,20 +26,26 @@ export default function ScrollProgress() {
     <div
       style={{
         position: "fixed",
-        top: 0,
+        top: placement === "header-bottom" ? "calc(var(--header-height) - 2px)" : 0,
         left: 0,
         right: 0,
-        height: 3,
+        height: 2,
         overflow: "hidden",
-        zIndex: 100,
+        zIndex: 105,
         pointerEvents: "none",
-        maxWidth: "100vw",
       }}
       aria-hidden="true"
     >
       <motion.div
-        className="fro-scroll-progress"
-        style={{ scaleX, transformOrigin: "0%", width: "100%", height: "100%" }}
+        style={{
+          scaleX,
+          transformOrigin: "0% 50%",
+          width: "100%",
+          height: "100%",
+          background:
+            "linear-gradient(90deg, var(--teal-900) 0%, var(--teal-800) 65%, var(--green-500) 100%)",
+          willChange: "transform",
+        }}
       />
     </div>
   );

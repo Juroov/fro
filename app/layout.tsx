@@ -12,7 +12,7 @@ export const viewport: Viewport = {
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -43,7 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en-PH"
-      className={`${montserrat.variable} h-full antialiased`}
+      className={montserrat.variable}
       suppressHydrationWarning
     >
       <body suppressHydrationWarning>{children}</body>
