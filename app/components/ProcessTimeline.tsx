@@ -52,7 +52,7 @@ function StageGlyph({
   active: boolean;
   reduced: boolean;
 }) {
-  const delay = 0.14 + index * 0.14;
+  const delay = 0.08 + index * 0.08;
   const drawProps = (extraDelay = 0) =>
     reduced
       ? { initial: false, animate: { pathLength: 1, opacity: 1 } }
@@ -63,11 +63,11 @@ function StageGlyph({
             : { pathLength: 0, opacity: 0 },
           transition: {
             pathLength: {
-              duration: 0.52,
+              duration: 0.36,
               delay: delay + extraDelay,
               ease: EDITORIAL_EASE,
             },
-            opacity: { duration: 0.18, delay: delay + extraDelay },
+            opacity: { duration: 0.12, delay: delay + extraDelay },
           },
         };
 
@@ -147,7 +147,7 @@ export default function ProcessTimeline({
   stages = DEFAULT_STAGES,
 }: ProcessTimelineProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(containerRef, { once: true, amount: 0.2 });
+  const isInView = useInView(containerRef, { once: true, amount: 0.08 });
   const shouldReduceMotion = useReducedMotion();
   const reduced = Boolean(shouldReduceMotion);
   const active = reduced || isInView;
@@ -157,8 +157,8 @@ export default function ProcessTimeline({
       <ol className={s.list}>
         {stages.map((stage, index) => {
           const isLast = index === stages.length - 1;
-          const segmentDelay = 0.14 + index * 0.22;
-          const nodeDelay = 0.06 + index * 0.16;
+          const segmentDelay = 0.08 + index * 0.11;
+          const nodeDelay = 0.04 + index * 0.08;
 
           return (
             <li key={stage.number} className={s.stage}>
@@ -281,8 +281,8 @@ export default function ProcessTimeline({
                   reduced
                     ? { duration: 0 }
                     : {
-                        duration: 0.5,
-                        delay: 0.08 + index * 0.12,
+                        duration: 0.36,
+                        delay: 0.04 + index * 0.07,
                         ease: EDITORIAL_EASE,
                       }
                 }

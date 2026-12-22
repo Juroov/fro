@@ -25,13 +25,15 @@ export default function Navbar() {
     let frame = 0;
     const update = () => {
       frame = 0;
+      const nextScrolled = window.scrollY > 16;
+      setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
       const readingLine = window.innerHeight * 0.38;
       let current = "#home";
       for (const section of sections) {
         if (section.getBoundingClientRect().top > readingLine) break;
         current = `#${section.id}`;
       }
-      setActiveHref(current);
+      setActiveHref((prev) => (prev === current ? prev : current));
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
@@ -42,13 +44,6 @@ export default function Navbar() {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
-  }, []);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {

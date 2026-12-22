@@ -17,11 +17,12 @@ import {
   ParallaxFrame,
 } from "./components/ScrollChoreography";
 import ProcessTimeline from "./components/ProcessTimeline";
+import SystemsCarousel from "./components/SystemsCarousel";
 import SolarEstimator from "./components/SolarEstimator";
 import PhotoGallery from "./components/PhotoGallery";
 import OrganizationChart from "./components/OrganizationChart";
 import { featuredAlbums, projectAlbums, fieldPhotos } from "./data/project-photos";
-import { EnquiryProvider, SystemEnquiryLink, EnquiryContactActions } from "./components/SystemEnquiry";
+import { EnquiryProvider, EnquiryContactActions } from "./components/SystemEnquiry";
 
 const systems = [
   {
@@ -100,7 +101,7 @@ export default function HomePage() {
             </div>
             <figure className="hero__visual">
               <ParallaxFrame className="hero__image-frame" offset={4} scaleRange={[1.02, 1.005]}>
-                <Image quality={90} className="hero__image" src="/projects/4k/ultralab-installation.webp" alt="Technicians installing the Ultralab rooftop solar array" fill preload sizes="(max-width: 900px) 100vw, 55vw" />
+                <Image quality={90} className="hero__image" src="/projects/4k/ultralab-installation.webp" alt="Technicians installing the Ultralab rooftop solar array" fill preload sizes="(max-width: 900px) 100vw, 58vw" />
               </ParallaxFrame>
               <figcaption><span>Ultralab — 32 kW hybrid installation</span><span>AI-enhanced photograph</span></figcaption>
             </figure>
@@ -118,23 +119,7 @@ export default function HomePage() {
               </p>
             </Reveal>
 
-            <StaggerGroup className="systems-grid">
-              {systems.map((system) => {
-                return (
-                  <StaggerItem as="article" className="system-card" key={system.title}>
-                    <div className="system-card__media">
-                      <Image quality={90} src={system.image} alt={system.alt} fill loading="eager" sizes="(max-width: 760px) 100vw, (max-width: 1280px) 48vw, 608px" />
-                    </div>
-                    <div className="system-card__body">
-                      <div className="system-card__title"><h3>{system.title}</h3></div>
-                      <p>{system.description}</p>
-                      <div className="system-card__fit"><strong>Best for</strong><span>{system.bestFor}</span></div>
-                      <SystemEnquiryLink system={system.title} />
-                    </div>
-                  </StaggerItem>
-                );
-              })}
-            </StaggerGroup>
+            <SystemsCarousel items={systems} />
           </div>
         </section>
 
@@ -183,7 +168,7 @@ export default function HomePage() {
                 src="/projects/4k/field-team.webp"
                 alt="Solar fieldwork team wearing protective equipment on site"
                 fill
-                sizes="(max-width: 900px) 100vw, (max-width: 1280px) 48vw, 580px"
+                sizes="(max-width: 900px) 100vw, 52vw"
               />
             </ParallaxFrame>
             <Reveal className="about__content">

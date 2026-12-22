@@ -58,12 +58,12 @@ const departments: DepartmentBranch[] = [
 /** Renders FRO Solar's leadership and reporting hierarchy inside the About section. */
 export default function OrganizationChart() {
   const treeRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(treeRef, { once: true, amount: 0.15 });
+  const isInView = useInView(treeRef, { once: true, amount: 0.06 });
   const shouldReduceMotion = useReducedMotion();
   const reduced = Boolean(shouldReduceMotion);
   const active = reduced || isInView;
 
-  const lineDraw = (delay: number, duration = 0.28) =>
+  const lineDraw = (delay: number, duration = 0.22) =>
     reduced
       ? { initial: false, animate: { pathLength: 1, opacity: 1 } }
       : {
@@ -73,7 +73,7 @@ export default function OrganizationChart() {
             : { pathLength: 0, opacity: 0 },
           transition: {
             pathLength: { duration, delay, ease: EDITORIAL_EASE },
-            opacity: { duration: 0.12, delay },
+            opacity: { duration: 0.1, delay },
           },
         };
 
@@ -93,7 +93,7 @@ export default function OrganizationChart() {
             transition={
               reduced
                 ? { duration: 0 }
-                : { duration: 0.48, delay: 0.04, ease: EDITORIAL_EASE }
+                : { duration: 0.34, delay: 0.02, ease: EDITORIAL_EASE }
             }
           >
             <span className={s.ceoAvatar}>
@@ -170,7 +170,7 @@ export default function OrganizationChart() {
         >
           {departments.map((department, branchIndex) => {
             const isLastBranch = branchIndex === departments.length - 1;
-            const branchDelay = 0.42 + branchIndex * 0.08;
+            const branchDelay = 0.22 + branchIndex * 0.05;
 
             return (
               <li className={s.branch} key={department.name}>
@@ -211,9 +211,9 @@ export default function OrganizationChart() {
                     reduced
                       ? { duration: 0 }
                       : {
-                          duration: 0.46,
-                          delay: branchDelay,
-                          ease: EDITORIAL_EASE,
+                        duration: 0.34,
+                        delay: branchDelay,
+                        ease: EDITORIAL_EASE,
                         }
                   }
                 >
@@ -241,7 +241,7 @@ export default function OrganizationChart() {
                     const isLastReport =
                       reportIndex === department.reports.length - 1;
                     const reportDelay =
-                      branchDelay + 0.14 + reportIndex * 0.08;
+                      branchDelay + 0.08 + reportIndex * 0.05;
 
                     return (
                       <li className={s.report} key={member.name}>
@@ -284,7 +284,7 @@ export default function OrganizationChart() {
                             reduced
                               ? { duration: 0 }
                               : {
-                                  duration: 0.44,
+                                  duration: 0.32,
                                   delay: reportDelay,
                                   ease: EDITORIAL_EASE,
                                 }

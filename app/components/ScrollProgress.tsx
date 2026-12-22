@@ -1,22 +1,16 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { motion, useReducedMotion, useScroll } from "motion/react";
 
 export interface ScrollProgressProps {
   /** Position the 2px hairline at the top viewport edge or along the header's bottom rule. */
   placement?: "top" | "header-bottom";
 }
 
-/** Editorial 2px scroll progress indicator using GPU-composited scaleX with zero layout shift. */
+/** Editorial 2px scroll progress indicator using direct GPU-composited scaleX with zero spring lag. */
 export default function ScrollProgress({ placement = "top" }: ScrollProgressProps) {
   const { scrollYProgress } = useScroll();
   const shouldReduceMotion = useReducedMotion();
-
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 220,
-    damping: 32,
-    restDelta: 0.001,
-  });
 
   if (shouldReduceMotion) {
     return null;
@@ -38,7 +32,7 @@ export default function ScrollProgress({ placement = "top" }: ScrollProgressProp
     >
       <motion.div
         style={{
-          scaleX,
+          scaleX: scrollYProgress,
           transformOrigin: "0% 50%",
           width: "100%",
           height: "100%",
